@@ -1,0 +1,40 @@
+services:
+  parking-manager:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: parking-lot-manager
+    image: parking-lot-manager:latest
+    
+    # Enable X11 forwarding for GUI on macOS/Linux
+    environment:
+      - DISPLAY=${DISPLAY}
+    
+    # Mount volumes for persistent data
+    volumes:
+      - ./parking_lot_db.json:/app/parking_lot_db.json
+      - ./logs:/app/logs
+      - ./receipts:/app/receipts
+      - ./client_documents:/app/client_documents
+      # X11 socket for GUI on Linux
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    
+    # Network configuration
+    network_mode: "host"
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Resource limits (optional)
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '1'
+    #       memory: 512M
+    #     reservations:
+    #       cpus: '0.5'
+    #       memory: 256M
+
+networks:
+  default:
+    name: parking-lot-network

@@ -1,0 +1,4 @@
+ID,Name,Email,Phone,Address,Created At,Active Subscriptions,Total Paid,Total Pending,Total Amount
+client_001,John Doe,john@example.com,(555) 123-4567,123 Main St,2025-11-01 10:00:00,2,$500.00,$200.00,$700.00
+client_002,Jane Smith,jane@example.com,(555) 234-5678,456 Oak Ave,2025-11-02 11:30:00,1,$300.00,$0.00,$300.00
+client_003,Bob Johnson,bob@example.com,(555) 345-6789,789 Pine Rd,2025-11-03 09:15:00,3,$1200.00,$400.00,$1600.00
